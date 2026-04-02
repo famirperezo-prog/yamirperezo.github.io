@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>30 Días - Transformación Total</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root { --primary: #4f46e5; --secondary: #10b981; --bg: #f3f4f6; --text: #1f2937; --accent: #ef4444; --gray: #9ca3af; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; padding: 15px; display: flex; flex-direction: column; align-items: center; color: var(--text); }
+        
+        .slide { display: none; width: 100%; max-width: 450px; text-align: center; animation: fadeIn 0.3s ease; }
+        .active { display: block; }
+        
+        .card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); margin-top: 10px; }
+        
+        /* Formulario PAR-Q+ Completo */
+        .scroll-form { max-height: 400px; overflow-y: auto; padding-right: 10px; margin-bottom: 15px; text-align: left; }
+        input[type="text"], input[type="number"] { width: 100%; padding: 12px; margin: 8px 0; border-radius: 10px; border: 1px solid #ccc; box-sizing: border-box; }
+        .parq-box { background: #f9fafb; padding: 12px; margin-bottom: 10px; border-radius: 10px; font-size: 13px; border-left: 4px solid var(--primary); line-height: 1.4; }
+        .radio-group { margin-top: 8px; font-weight: bold; }
+        
+        /* Botones */
+        button { padding: 16px; font-size: 16px; font-weight: bold; border: none; border-radius: 12px; cursor: pointer; color: white; width: 100%; margin-top: 10px; transition: 0.2s; }
+        .btn-primary { background: var(--primary); }
+        .btn-next { background: var(--secondary); }
+        .btn-back { background: var(--gray); font-size: 14px; padding: 10px; margin-top: 5px; }
+        .btn-reset { background: #6b7280; font-size: 12px; margin-top: 20px; }
+
+        /* Timer y Media */
+        .timer { font-size: 50px; font-weight: bold; color: var(--primary); font-family: monospace; margin: 15px 0; }
+        img { border-radius: 15px; width: 100%; height: auto; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* CALENDARIO Y PLANTA */
+        .calendar { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 15px; }
+        .day { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; background: #e5e7eb; border-radius: 8px; font-size: 12px; font-weight: bold; }
+        .day.red { background: var(--accent); color: white; }
+
+        .garden { height: 160px; width: 100%; background: #e0f2fe; border-radius: 15px; margin: 15px 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 10px; position: relative; }
+        .pot { width: 50px; height: 35px; background: #92400e; border-radius: 0 0 8px 8px; z-index: 5; }
+        .stem { width: 6px; background: #22c55e; position: absolute; bottom: 45px; transition: height 1s ease; border-radius: 3px; }
+        .leaf { width: 15px; height: 10px; background: #15803d; position: absolute; border-radius: 10px 0; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div id="s1" class="slide active">
+        <h1>Transformación (30) Días</h1>
+        <img src="https://i.pinimg.com/originals/ed/53/2b/ed532b1d79912ae78cf0aeea840482e7.gif">
+        <button class="btn-primary" onclick="irDirecto('s1', 's2')">Comenzar Evaluación</button>
+    </div>
+
+    <div id="s2" class="slide">
+        <div class="card">
+            <h3 style="margin:0 0 10px 0;">📋 Cuestionario PAR-Q+</h3>
+            <form id="parqForm">
+                <div class="scroll-form">
+                    <input type="text" name="Nombre" placeholder="Nombre Completo" required>
+                    <div style="display:flex; gap:5px;">
+                        <input type="number" name="Edad" placeholder="Edad">
+                        <input type="number" name="Peso" placeholder="Peso kg">
+                    </div>
+
+                    <div class="parq-box">1. ¿Alguna vez un médico le ha dicho que tiene una enfermedad cardíaca y que solo debe realizar actividad física recomendada por un médico?
+                        <div class="radio-group"><input type="radio" name="p1" value="S"> SÍ <input type="radio" name="p1" value="N" checked> NO</div>
+                    </div>
+                    <div class="parq-box">2. ¿Siente dolor en el pecho cuando realiza actividad física?
+                        <div class="radio-group"><input type="radio" name="p2" value="S"> SÍ <input type="radio" name="p2" value="N" checked> NO</div>
+                    </div>
+                    <div class="parq-box">3. En el último mes, ¿ha sentido dolor en el pecho mientras NO realizaba actividad física?
+                        <div class="radio-group"><input type="radio" name="p3" value="S"> SÍ <input type="radio" name="p3" value="N" checked> NO</div>
+                    </div>
+                    <div class="parq-box">4. ¿Pierde el equilibrio debido a mareos o alguna vez pierde el conocimiento?
+                        <div class="radio-group"><input type="radio" name="p4" value="S"> SÍ <input type="radio" name="p4" value="N" checked> NO</div>
+                    </div>
+                    <div class="parq-box">5. ¿Tiene algún problema en los huesos o articulaciones que podría empeorar por un cambio en su actividad física?
+                        <div class="radio-group"><input type="radio" name="p5" value="S"> SÍ <input type="radio" name="p5" value="N" checked> NO</div>
+                    </div>
+                    <div class="parq-box">6. ¿Le receta su médico actualmente medicamentos para la presión arterial o un problema cardíaco?
+                        <div class="radio-group"><input type="radio" name="p6" value="S"> SÍ <input type="radio" name="p6" value="N" checked> NO</div>
+                    </div>
+                    <div class="parq-box">7. ¿Conoce alguna otra razón por la que no debería participar en un programa de actividad física?
+                        <div class="radio-group"><input type="radio" name="p7" value="S"> SÍ <input type="radio" name="p7" value="N" checked> NO</div>
+                    </div>
+                </div>
+                <button type="submit" class="btn-next">Enviar y Continuar</button>
+                <button type="button" class="btn-back" onclick="irDirecto('s2', 's1')">← Volver</button>
+            </form>
+        </div>
+    </div>
+
+    <div id="s3" class="slide">
+        <div class="card">
+            <h1>¡Evaluación Recibida! 🎉</h1>
+            <p>Haz clic abajo para comenzar tu entrenamiento.</p>
+            <button class="btn-primary" onclick="iniciarEntrenamiento()">INICIAR RUTINA</button>
+            <button class="btn-back" onclick="irDirecto('s3', 's2')">← Volver al cuestionario</button>
+        </div>
+    </div>
+
+    <div id="ex1" class="slide">
+        <h2>1. Sentadilla</h2>
+        <img src="https://hips.hearstapps.com/hmg-prod/images/how-to-do-a-bodyweight-squat-1564400100.gif">
+        <div class="timer" id="t1">02:00</div>
+        <button class="btn-next" onclick="cambiarEx('ex1', 'ex2', 60, 't2')">Siguiente</button>
+        <button class="btn-back" onclick="irDirecto('ex1', 's3')">← Volver</button>
+    </div>
+
+    <div id="ex2" class="slide">
+        <h2>2. Rodillas Arriba</h2>
+        <img src="https://www.actitudfem.com/media/files/media/files/levantamiento-de-rodillas.gif">
+        <div class="timer" id="t2">01:00</div>
+        <button class="btn-next" onclick="cambiarEx('ex2', 'ex3', 90, 't3')">Siguiente</button>
+        <button class="btn-back" onclick="cambiarEx('ex2', 'ex1', 120, 't1')">← Anterior</button>
+    </div>
+
+    <div id="ex3" class="slide">
+        <h2>3. Flexiones con Apoyo</h2>
+        <img src="https://media1.giphy.com/media/gp0X6V703zXjy/giphy.gif">
+        <div class="timer" id="t3">01:30</div>
+        <button class="btn-next" onclick="cambiarEx('ex3', 'ex4', 60, 't4')">Siguiente</button>
+        <button class="btn-back" onclick="cambiarEx('ex3', 'ex2', 60, 't2')">← Anterior</button>
+    </div>
+
+    <div id="ex4" class="slide">
+        <h2>4. Flexiones en Pared</h2>
+        <img src="https://media2.giphy.com/media/2yuPBGrg5DagENk59X/200.gif">
+        <div class="timer" id="t4">01:00</div>
+        <button class="btn-next" onclick="cambiarEx('ex4', 'ex5', 90, 't5')">Siguiente</button>
+        <button class="btn-back" onclick="cambiarEx('ex4', 'ex3', 90, 't3')">← Anterior</button>
+    </div>
+
+    <div id="ex5" class="slide">
+        <h2>5. Estocada Lateral</h2>
+        <img src="https://static.wixstatic.com/media/c94d75_563042b8ec384f8397bc6ba6fc95f961~mv2.gif">
+        <div class="timer" id="t5">01:30</div>
+        <button class="btn-next" onclick="cambiarEx('ex5', 'ex6', 60, 't6')">Siguiente</button>
+        <button class="btn-back" onclick="cambiarEx('ex5', 'ex4', 60, 't4')">← Anterior</button>
+    </div>
+
+    <div id="ex6" class="slide">
+        <h2>6. Molinos</h2>
+        <img src="https://images.ctfassets.net/473zoc40547p/2y22SvXj58s3slz9E9CQCB/031a4a5ddc31a84133b8c38dedc08f7c/13_-_Travel_Workouts_Exercise_Tutorials_Windmills_360x360.gif">
+        <div class="timer" id="t6">01:00</div>
+        <button class="btn-next" onclick="cambiarEx('ex6', 'ex7', 120, 't7')">Siguiente</button>
+        <button class="btn-back" onclick="cambiarEx('ex6', 'ex5', 90, 't5')">← Anterior</button>
+    </div>
+
+    <div id="ex7" class="slide">
+        <h2>7. Estocadas</h2>
+        <img src="https://images.ctfassets.net/473zoc40547p/3jsvCzYWHnkoYPI4wHVNt9/a691773e6b850df4f57fd41b849dd786/08_-_Travel_Workouts_Exercise_Tutorials_Lunges_360x360.gif">
+        <div class="timer" id="t7">02:00</div>
+        <button class="btn-next" onclick="finalizarRutina()">FINALIZAR HOY</button>
+        <button class="btn-back" onclick="cambiarEx('ex7', 'ex6', 60, 't6')">← Anterior</button>
+    </div>
+
+    <div id="sFinal" class="slide">
+        <div class="card">
+            <h2 style="color:var(--accent); margin:0;">¡Estás más cerca de tu meta! 🎯</h2>
+            <div class="garden">
+                <div class="stem" id="plantaTallo" style="height: 0px;"></div>
+                <div class="pot"></div>
+            </div>
+            <p>Día <span id="numDia">0</span> de 30 completado</p>
+            <div class="calendar" id="calendarioGrid"></div>
+            <button class="btn-primary" onclick="location.reload()">Cerrar</button>
+            <button class="btn-reset" onclick="reiniciarProgreso()">Reiniciar Calendario 🔄</button>
+        </div>
+    </div>
+
+    <script>
+        let countdown;
+        let diaActual = parseInt(localStorage.getItem('diaProgreso')) || 0;
+
+        function irDirecto(ocultar, mostrar) {
+            document.getElementById(ocultar).classList.remove('active');
+            document.getElementById(mostrar).classList.add('active');
+        }
+
+        document.getElementById('parqForm').onsubmit = (e) => {
+            e.preventDefault();
+            irDirecto('s2', 's3');
+        };
+
+        function iniciarEntrenamiento() {
+            confetti({ particleCount: 100, spread: 70 });
+            irDirecto('s3', 'ex1');
+            iniciarContador(120, 't1');
+        }
+
+        function cambiarEx(actual, siguiente, tiempo, idTimer) {
+            clearInterval(countdown);
+            document.getElementById(actual).classList.remove('active');
+            document.getElementById(siguiente).classList.add('active');
+            iniciarContador(tiempo, idTimer);
+            window.scrollTo(0,0);
+        }
+
+        function finalizarRutina() {
+            clearInterval(countdown);
+            diaActual++;
+            if(diaActual > 30) diaActual = 30;
+            localStorage.setItem('diaProgreso', diaActual);
+            irDirecto('ex7', 'sFinal');
+            actualizarUI();
+            confetti({ particleCount: 200, spread: 100 });
+        }
+
+        function reiniciarProgreso() {
+            if(confirm("¿Quieres reiniciar el calendario y la planta?")) {
+                diaActual = 0;
+                localStorage.removeItem('diaProgreso');
+                location.reload();
+            }
+        }
+
+        function iniciarContador(segundos, displayId) {
+            let t = segundos;
+            const display = document.getElementById(displayId);
+            countdown = setInterval(() => {
+                let m = Math.floor(t / 60), s = t % 60;
+                display.innerHTML = `${m}:${s < 10 ? '0' : ''}${s}`;
+                if (t-- <= 0) { clearInterval(countdown); display.innerHTML = "¡FIN!"; }
+            }, 1000);
+        }
+
+        function actualizarUI() {
+            document.getElementById('numDia').innerText = diaActual;
+            const grid = document.getElementById('calendarioGrid');
+            grid.innerHTML = '';
+            for (let i = 1; i <= 30; i++) {
+                const d = document.createElement('div');
+                d.className = 'day' + (i <= diaActual ? ' red' : '');
+                d.innerText = i;
+                grid.appendChild(d);
+            }
+            const tallo = document.getElementById('plantaTallo');
+            tallo.style.height = (diaActual * 4) + "px";
+            tallo.innerHTML = '';
+            for(let i = 1; i <= Math.floor(diaActual/2); i++) {
+                const hoja = document.createElement('div');
+                hoja.className = 'leaf';
+                hoja.style.bottom = (i * 7) + "px";
+                if(i % 2 === 0) { hoja.style.left = "6px"; hoja.style.transform = "rotate(20deg)"; }
+                else { hoja.style.right = "6px"; hoja.style.transform = "rotate(-20deg) scaleX(-1)"; }
+                tallo.appendChild(hoja);
+            }
+        }
+        
+        if(diaActual > 0) actualizarUI();
+    </script>
+</body>
+</html>
